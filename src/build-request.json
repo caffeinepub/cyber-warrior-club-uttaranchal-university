@@ -1,0 +1,100 @@
+{
+  "kind": "build_request",
+  "title": "Revamp frontend UI to match uploaded reference design",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-16",
+      "text": "Update the global visual styling (colors, surfaces, borders, typography, and buttons) to match the uploaded reference screenshot: a dark navy/blue background, subtle glassmorphism panels, teal/green accent for primary CTAs, and soft glow/high-contrast text while preserving existing shadcn/tailwind component usage.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "make frontend like this"
+        ]
+      },
+      "acceptanceCriteria": [
+        "In dark mode, the app background reads as deep navy/blue and cards/panels appear as semi-transparent glass surfaces with subtle borders.",
+        "Primary buttons/CTAs use a teal/green accent similar to the reference screenshot; secondary/outline buttons remain readable on dark backgrounds.",
+        "Text hierarchy matches the reference feel: bold, prominent hero heading; muted supporting text; consistent spacing.",
+        "No changes to backend APIs or data models are required to achieve the styling."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Redesign the Home page layout to match the structure shown in the uploaded screenshot while keeping existing navigation destinations and data sources: (1) hero section with background image overlay, centered title/subtitle, and a primary CTA button; (2) a section of feature cards; (3) a right-side (or stacked-on-mobile) sidebar-style panel showing 'Upcoming Events' and a 'Resources' list preview; (4) a 'Latest Cyber News & Trends' teaser section with a button linking to the News page; (5) an 'Ask Your Doubts' section embedding a compact doubt submission form that routes/submits using the existing doubts flow; (6) an 'Upcoming Events' section teaser linking to Events.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "make frontend like this"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page hero uses the existing generated hero background image with a low-opacity overlay and matches the reference-style centered composition.",
+        "Home page includes a sidebar-style panel (on desktop) that previews upcoming events and a short resources list; on mobile it stacks cleanly beneath the main content.",
+        "Home page includes a 'Latest Cyber News & Trends' teaser with a clear button that navigates to /news.",
+        "Home page includes an 'Ask Your Doubts' section with a simple submission UI; when unauthenticated it prompts the user to log in (reusing existing auth behavior).",
+        "All Home page buttons/links navigate to existing routes (/writeups, /resources, /doubts, /events, /news) without breaking current routing."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Restyle the Navbar to visually match the uploaded screenshot: compact dark header, left-aligned club logo/branding, and right-aligned navigation links (Home, Writeups, Resources, Doubts, Events, News) with the same spacing/hover states as the reference while preserving existing login/admin controls.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "make frontend like this"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navbar appears as a dark, sleek top bar with clear nav links styled similarly to the reference (subtle hover/active state).",
+        "Logo + 'Cyber Warrior Club' + 'Uttaranchal University' remain present and readable on the dark header.",
+        "Existing LoginButton remains accessible on desktop and mobile menus; admin entry remains available for admins (visual style updated but behavior unchanged).",
+        "Mobile navbar continues to work with a collapsible menu."
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Restyle the Footer to match the reference screenshot’s footer layout and tone: three-column footer with club description, quick links, and contact/connect area; ensure dark background and consistent typography/borders with the new theme while keeping any existing links functional.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "make frontend like this"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Footer uses a dark navy surface and matches the reference’s multi-column layout on desktop and stacked layout on mobile.",
+        "Quick Links section includes working links to the existing pages.",
+        "Connect/contact area is present visually and consistent with the reference styling (icons/buttons look cohesive).",
+        "Footer styling is consistent with the updated global theme (borders, muted text, spacing)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend must remain React + TypeScript + Tailwind + shadcn/ui and continue using React Query for data flows.",
+    "Do not edit files under frontend/src/components/ui (compose existing UI components instead).",
+    "Do not modify immutable paths listed in SYSTEM_CONTEXT (e.g., frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
+    "No backend changes are required for this request; keep the single-actor Motoko backend unchanged unless strictly necessary for the UI refresh."
+  ],
+  "nonGoals": [
+    "Adding new backend endpoints or changing existing canister interfaces.",
+    "Implementing real-time features (e.g., websockets) or third-party auth providers.",
+    "Changing the app’s page set/routing beyond layout and styling changes needed to match the reference.",
+    "Creating new content data; homepage previews should use existing data hooks and gracefully handle empty states."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

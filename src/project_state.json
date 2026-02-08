@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build and deploy a full-stack cybersecurity community web platform for Cyber Warrior Club (Uttaranchal University) with writeups (text/PDF), resources, doubts forum, events, cyber news, admin panel, JWT auth, and MongoDB-backed REST API.",
+  "architectural_notes": [
+    "Frontend: HTML5/CSS3 + TailwindCSS + vanilla JavaScript (modern responsive cyber-themed UI).",
+    "Backend: Node.js + Express REST API with modular routes/controllers/middleware.",
+    "Database: MongoDB (Mongoose schemas).",
+    "Auth: JWT-based authentication; bcrypt for password hashing; admin-only write operations.",
+    "File uploads: multer for PDF uploads stored under backend /uploads and served via returned pdfUrl.",
+    "Deployment targets: Render for backend, Netlify for frontend; MongoDB Atlas for database.",
+    "Security baseline: input sanitization, rate limiting, restrictive CORS, JWT validation middleware."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-authentication-and-authorization-using-internet-identity-allow-any-authenticated-user-to-submit-doubts-restrict-admin-only-actions-create-update-delete-for-writeups-resources-events-news-mark-doubts-resolved-to-a-maintained-allowlist-of-admin-principals-configurable-via-backend-methods",
+      "title": "Implement authentication and authorization using Internet Identity: allow any authenticated user to submit doubts; restrict admin-only actions (create/update/delete for writeups/resources/events/news; mark doubts resolved) to a maintained allowlist of admin principals configurable via backend methods.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-pdf-support-for-writeups-allow-admins-to-attach-an-optional-pdf-file-to-a-writeup-store-the-pdf-in-canister-state-or-chunked-storage-as-needed-and-provide-a-method-to-fetch-pdf-bytes-metadata-so-the-frontend-can-view-download-it",
+      "title": "Implement PDF support for writeups: allow admins to attach an optional PDF file to a writeup, store the PDF in canister state (or chunked storage as needed), and provide a method to fetch PDF bytes/metadata so the frontend can view/download it.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-full-frontend-application-react-typescript-tailwind-shadcn-ui-with-pages-home-writeups-list-single-writeup-upload-writeup-admin-learning-resources-doubts-forum-events-cyber-news-admin-dashboard-include-responsive-layout-with-navbar-and-footer-shared-across-pages",
+      "title": "Create the full frontend application (React + TypeScript + Tailwind + shadcn/ui) with pages: Home, Writeups (list), Single Writeup, Upload Writeup (admin), Learning Resources, Doubts Forum, Events, Cyber News, Admin Dashboard; include responsive layout with navbar and footer shared across pages.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-frontend-data-fetching-with-react-query-for-every-module-list-views-detail-views-and-admin-create-actions-include-loading-states-empty-states-and-error-alerts-for-all-networked-screens",
+      "title": "Implement frontend data fetching with React Query for every module: list views, detail views, and admin create actions; include loading states, empty states, and error alerts for all networked screens.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-writeups-ui-implement-category-filtering-free-text-search-and-sorting-implement-a-single-writeup-view-that-displays-rich-text-content-if-present-and-a-built-in-pdf-viewer-section-if-present",
+      "title": "Writeups UI: implement category filtering, free-text search, and sorting; implement a single writeup view that displays rich text content (if present) and a built-in PDF viewer section (if present).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-resources-ui-implement-admin-creation-admin-only-and-public-browsing-with-card-layout-and-filtering-search-controls",
+      "title": "Resources UI: implement admin creation (admin-only) and public browsing with card layout and filtering/search controls.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-doubts-forum-ui-and-flows-allow-authenticated-users-to-submit-doubts-show-a-list-with-status-open-resolved-allow-admins-to-mark-doubts-resolved-and-optionally-add-a-resolution-note",
+      "title": "Doubts forum UI and flows: allow authenticated users to submit doubts; show a list with status (open/resolved); allow admins to mark doubts resolved and optionally add a resolution note.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-events-ui-and-flows-display-upcoming-vs-past-events-include-an-optional-registration-link-per-event-and-allow-admins-to-create-edit-events-from-the-admin-dashboard",
+      "title": "Events UI and flows: display upcoming vs past events, include an optional registration link per event, and allow admins to create/edit events from the admin dashboard.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-cyber-news-ui-and-flows-display-daily-news-posts-with-both-card-and-list-view-toggles-allow-admins-to-create-news-posts-from-the-admin-dashboard",
+      "title": "Cyber News UI and flows: display daily news posts with both card and list view toggles; allow admins to create news posts from the admin dashboard.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-admin-dashboard-provide-a-single-admin-area-that-surfaces-admin-only-create-manage-actions-for-writeups-including-pdf-upload-resources-events-and-news-plus-an-admin-view-to-manage-resolve-doubts",
+      "title": "Admin dashboard: provide a single admin area that surfaces admin-only create/manage actions for writeups (including PDF upload), resources, events, and news, plus an admin view to manage/resolve doubts.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-consistent-modern-cyber-themed-ui-using-glassmorphism-and-a-neon-blue-cyber-color-palette-include-polished-typography-spacing-and-interaction-states-across-all-pages-buttons-inputs-cards-dialogs",
+      "title": "Apply a consistent modern cyber-themed UI using glassmorphism and a neon/blue cyber color palette; include polished typography, spacing, and interaction states across all pages (buttons, inputs, cards, dialogs).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-deployment-and-run-instructions-tailored-to-the-internet-computer-template-dfx-local-canister-deploy-including-required-environment-config-steps-do-not-include-render-netlify-mongodb-jwt-steps",
+      "title": "Provide deployment and run instructions tailored to the Internet Computer template (dfx local + canister deploy) including required environment/config steps; do not include Render/Netlify/MongoDB/JWT steps.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-custom-static-visuals-to-support-the-cyber-club-branding-logo-hero-background-a-small-set-of-ui-icons-and-render-them-as-static-assets-in-the-frontend",
+      "title": "Generate and include custom static visuals to support the cyber club branding (logo + hero background + a small set of UI icons) and render them as static assets in the frontend.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-global-visual-styling-colors-surfaces-borders-typography-and-buttons-to-match-the-uploaded-reference-screenshot-a-dark-navy-blue-background-subtle-glassmorphism-panels-teal-green-accent-for-primary-ctas-and-soft-glow-high-contrast-text-while-preserving-existing-shadcn-tailwind-component-usage",
+      "title": "Update the global visual styling (colors, surfaces, borders, typography, and buttons) to match the uploaded reference screenshot: a dark navy/blue background, subtle glassmorphism panels, teal/green accent for primary CTAs, and soft glow/high-contrast text while preserving existing shadcn/tailwind component usage.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-redesign-the-home-page-layout-to-match-the-structure-shown-in-the-uploaded-screenshot-while-keeping-existing-navigation-destinations-and-data-sources-1-hero-section-with-background-image-overlay-centered-title-subtitle-and-a-primary-cta-button-2-a-section-of-feature-cards-3-a-right-side-or-stacked-on-mobile-sidebar-style-panel-showing-upcoming-events-and-a-resources-list-preview-4-a-latest-cyber-news-trends-teaser-section-with-a-button-linking-to-the-news-page-5-an-ask-your-doubts-section-embedding-a-compact-doubt-submission-form-that-routes-submits-using-the-existing-doubts-flow-6-an-upcoming-events-section-teaser-linking-to-events",
+      "title": "Redesign the Home page layout to match the structure shown in the uploaded screenshot while keeping existing navigation destinations and data sources: (1) hero section with background image overlay, centered title/subtitle, and a primary CTA button; (2) a section of feature cards; (3) a right-side (or stacked-on-mobile) sidebar-style panel showing 'Upcoming Events' and a 'Resources' list preview; (4) a 'Latest Cyber News & Trends' teaser section with a button linking to the News page; (5) an 'Ask Your Doubts' section embedding a compact doubt submission form that routes/submits using the existing doubts flow; (6) an 'Upcoming Events' section teaser linking to Events.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-restyle-the-navbar-to-visually-match-the-uploaded-screenshot-compact-dark-header-left-aligned-club-logo-branding-and-right-aligned-navigation-links-home-writeups-resources-doubts-events-news-with-the-same-spacing-hover-states-as-the-reference-while-preserving-existing-login-admin-controls",
+      "title": "Restyle the Navbar to visually match the uploaded screenshot: compact dark header, left-aligned club logo/branding, and right-aligned navigation links (Home, Writeups, Resources, Doubts, Events, News) with the same spacing/hover states as the reference while preserving existing login/admin controls.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-restyle-the-footer-to-match-the-reference-screenshot-s-footer-layout-and-tone-three-column-footer-with-club-description-quick-links-and-contact-connect-area-ensure-dark-background-and-consistent-typography-borders-with-the-new-theme-while-keeping-any-existing-links-functional",
+      "title": "Restyle the Footer to match the reference screenshot’s footer layout and tone: three-column footer with club description, quick links, and contact/connect area; ensure dark background and consistent typography/borders with the new theme while keeping any existing links functional.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Set up full-stack project structure (frontend/pages/components/js/css/assets and backend with server/config/routes/models/controllers/middleware/uploads)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement backend architecture: Node.js + Express REST API with MongoDB connection and modular routing/controllers/models",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement authentication & authorization: Admin login, JWT auth, bcrypt password hashing, JWT validation middleware",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Writeups module: CRUD endpoints (POST /api/writeups, GET /api/writeups, GET /api/writeups/:id), categories, search/filters, text or PDF support, writeup/PDF viewer",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Resources module: admin posts resources, cards UI, filtering, REST API",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Doubts module: users submit doubts, admin resolves, REST API and frontend forum UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Events module: upcoming/past events, registration link support, REST API and frontend UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Cyber news module: daily news posts with cards/list views, REST API and frontend UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "File upload system for PDFs using multer, store in /uploads, return pdfUrl in API responses, enable download/view",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Frontend build: responsive cyber-themed UI (Tailwind, glassmorphism, neon/blue palette), navbar/footer, forms, loading animations, success/error alerts; pages: Home, Writeups, Single Writeup, Upload Writeup, Resources, Doubts, Events, News, Admin Dashboard",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Frontend-backend integration using fetch(): GET lists, POST uploads, dynamic DOM rendering, search & filter logic for modules",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Define MongoDB/Mongoose schemas for Writeup, Resource, Doubt, Event, News, and User(Admin)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Security hardening: input sanitization, rate limiting, secure JWT validation, restrictive CORS policy, secure cookies if used",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Deployment guide and env configuration for MongoDB Atlas + Render (backend) + Netlify (frontend) with MONGO_URI/JWT_SECRET/PORT and ready-to-run instructions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement core backend data models and CRUD APIs in the single Motoko main actor for: Writeups (text and/or PDF), Resources, Doubts (with resolved status), Events (upcoming/past), and Cyber News; include list endpoints with basic search and filtering parameters (e.g., query text, category, date range) and single-item fetch by id.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-27",
+      "summary": "Security hardening within the Internet Computer app constraints: validate and sanitize user-provided text fields on the backend; enforce authorization checks server-side for all admin methods; apply basic request size limits for uploads; avoid exposing write access methods without authentication.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Cyber Warrior Club — Uttaranchal University",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

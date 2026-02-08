@@ -1,0 +1,89 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-global-visual-styling-colors-surfaces-borders-typography-and-buttons-to-match-the-uploaded-reference-screenshot-a-dark-navy-blue-background-subtle-glassmorphism-panels-teal-green-accent-for-primary-ctas-and-soft-glow-high-contrast-text-while-preserving-existing-shadcn-tailwind-component-usage",
+      "featureTitle": "Update the global visual styling (colors, surfaces, borders, typography, and buttons) to match the uploaded reference screenshot: a dark navy/blue background, subtle glassmorphism panels, teal/green accent for primary CTAs, and soft glow/high-contrast text while preserving existing shadcn/tailwind component usage.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-redesign-the-home-page-layout-to-match-the-structure-shown-in-the-uploaded-screenshot-while-keeping-existing-navigation-destinations-and-data-sources-1-hero-section-with-background-image-overlay-centered-title-subtitle-and-a-primary-cta-button-2-a-section-of-feature-cards-3-a-right-side-or-stacked-on-mobile-sidebar-style-panel-showing-upcoming-events-and-a-resources-list-preview-4-a-latest-cyber-news-trends-teaser-section-with-a-button-linking-to-the-news-page-5-an-ask-your-doubts-section-embedding-a-compact-doubt-submission-form-that-routes-submits-using-the-existing-doubts-flow-6-an-upcoming-events-section-teaser-linking-to-events",
+      "featureTitle": "Redesign the Home page layout to match the structure shown in the uploaded screenshot while keeping existing navigation destinations and data sources: (1) hero section with background image overlay, centered title/subtitle, and a primary CTA button; (2) a section of feature cards; (3) a right-side (or stacked-on-mobile) sidebar-style panel showing 'Upcoming Events' and a 'Resources' list preview; (4) a 'Latest Cyber News & Trends' teaser section with a button linking to the News page; (5) an 'Ask Your Doubts' section embedding a compact doubt submission form that routes/submits using the existing doubts flow; (6) an 'Upcoming Events' section teaser linking to Events.",
+      "files": [
+        "frontend/src/components/home/HomeAskDoubtForm.tsx",
+        "frontend/src/components/home/HomeSidebarPanel.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-restyle-the-navbar-to-visually-match-the-uploaded-screenshot-compact-dark-header-left-aligned-club-logo-branding-and-right-aligned-navigation-links-home-writeups-resources-doubts-events-news-with-the-same-spacing-hover-states-as-the-reference-while-preserving-existing-login-admin-controls",
+      "featureTitle": "Restyle the Navbar to visually match the uploaded screenshot: compact dark header, left-aligned club logo/branding, and right-aligned navigation links (Home, Writeups, Resources, Doubts, Events, News) with the same spacing/hover states as the reference while preserving existing login/admin controls.",
+      "files": [
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/layout/Navbar.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-restyle-the-footer-to-match-the-reference-screenshot-s-footer-layout-and-tone-three-column-footer-with-club-description-quick-links-and-contact-connect-area-ensure-dark-background-and-consistent-typography-borders-with-the-new-theme-while-keeping-any-existing-links-functional",
+      "featureTitle": "Restyle the Footer to match the reference screenshot’s footer layout and tone: three-column footer with club description, quick links, and contact/connect area; ensure dark background and consistent typography/borders with the new theme while keeping any existing links functional.",
+      "files": [
+        "frontend/src/components/layout/Footer.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

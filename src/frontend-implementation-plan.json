@@ -1,0 +1,101 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "UI refresh to match dark glassmorphism reference design",
+  "requirements": [
+    {
+      "id": "REQ-16",
+      "summary": "Update global theme tokens and shared UI styling to match the dark navy/glassmorphism reference while preserving shadcn/ui + Tailwind usage.",
+      "acceptanceCriteria": [
+        "In dark mode, the app background reads as deep navy/blue and cards/panels appear as semi-transparent glass surfaces with subtle borders.",
+        "Primary buttons/CTAs use a teal/green accent similar to the reference screenshot; secondary/outline buttons remain readable on dark backgrounds.",
+        "Text hierarchy matches the reference feel: bold, prominent hero heading; muted supporting text; consistent spacing.",
+        "No changes to backend APIs or data models are required to achieve the styling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Adjust global CSS variables (dark background, card/popover surfaces, borders, typography contrast) and primary/accent color tokens to a teal/green CTA look; add small reusable utility classes for glass panels and subtle glow/hero text where appropriate without changing shadcn/ui component source."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme where needed (e.g., custom shadows/glow, background gradients) to support the reference look while continuing to rely on CSS variables for colors."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Update layout-level wrappers to ensure the default page background/surface reads as deep navy and supports glassmorphism sections consistently across pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Redesign Home page to match the reference structure with hero, feature cards, sidebar previews, news teaser, embedded doubts form, and events teaser using existing routes and data hooks.",
+      "acceptanceCriteria": [
+        "Home page hero uses the existing generated hero background image with a low-opacity overlay and matches the reference-style centered composition.",
+        "Home page includes a sidebar-style panel (on desktop) that previews upcoming events and a short resources list; on mobile it stacks cleanly beneath the main content.",
+        "Home page includes a 'Latest Cyber News & Trends' teaser with a clear button that navigates to /news.",
+        "Home page includes an 'Ask Your Doubts' section with a simple submission UI; when unauthenticated it prompts the user to log in (reusing existing auth behavior).",
+        "All Home page buttons/links navigate to existing routes (/writeups, /resources, /doubts, /events, /news) without breaking current routing."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Rebuild the Home layout to match the reference: hero using frontend/public/assets/generated/hero-bg.dim_1920x1080.png with overlay + centered CTA; feature cards section; two-column (desktop) content with a right sidebar preview (upcoming events + resources list); add 'Latest Cyber News & Trends' teaser with button to /news; embed a compact doubt submission form wired to the existing doubts flow; add an events teaser linking to /events; ensure responsive stacking and graceful empty states using existing hooks and components."
+        },
+        {
+          "path": "frontend/src/components/home/HomeSidebarPanel.tsx",
+          "operation": "create",
+          "description": "Create a Home-only sidebar panel component that previews upcoming events and a short resources list using existing React Query hooks and glassmorphism styling; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/home/HomeAskDoubtForm.tsx",
+          "operation": "create",
+          "description": "Create a compact 'Ask Your Doubts' form component for the Home page that uses the existing doubts submission hook and prompts login when unauthenticated by reusing the existing auth behavior; use the selected authorization component capabilities (authenticated vs guest state) via existing auth hooks; Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Restyle the Navbar to a compact dark header matching the reference while keeping existing navigation, login, admin controls, and mobile behavior.",
+      "acceptanceCriteria": [
+        "Navbar appears as a dark, sleek top bar with clear nav links styled similarly to the reference (subtle hover/active state).",
+        "Logo + 'Cyber Warrior Club' + 'Uttaranchal University' remain present and readable on the dark header.",
+        "Existing LoginButton remains accessible on desktop and mobile menus; admin entry remains available for admins (visual style updated but behavior unchanged).",
+        "Mobile navbar continues to work with a collapsible menu."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/Navbar.tsx",
+          "operation": "modify",
+          "description": "Update navbar layout/styling to match the reference: compact dark/glass header, left-aligned branding with frontend/public/assets/generated/cwc-logo.dim_512x512.png, right-aligned nav links with refined spacing and hover/active states, preserve existing LoginButton and admin controls, and ensure the collapsible mobile menu remains functional and visually consistent."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "modify",
+          "description": "Adjust LoginButton styling variants/classes if needed to match the new dark header CTA styling without changing auth behavior; use the selected authorization component behavior already integrated (login/logout + cache clear) via existing hooks; Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Restyle the Footer to the reference three-column layout with consistent dark theme typography and functional links.",
+      "acceptanceCriteria": [
+        "Footer uses a dark navy surface and matches the reference’s multi-column layout on desktop and stacked layout on mobile.",
+        "Quick Links section includes working links to the existing pages.",
+        "Connect/contact area is present visually and consistent with the reference styling (icons/buttons look cohesive).",
+        "Footer styling is consistent with the updated global theme (borders, muted text, spacing)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "modify",
+          "description": "Rework footer into a three-column layout (description/branding, quick links, contact/connect) with dark navy/glass styling, responsive stacking, and cohesive icon/button styling; keep links functional (prefer TanStack Router Link where applicable) and keep branding/logo readable using frontend/public/assets/generated/cwc-logo.dim_512x512.png."
+        }
+      ]
+    }
+  ]
+}
